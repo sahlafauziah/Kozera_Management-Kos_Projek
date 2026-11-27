@@ -86,5 +86,5 @@ flutter test
 Tempelkan keluaran asli dari terminal setelah menjalankan `flutter test` di bawah ini. Jangan mengisi hasil pengujian dengan perkiraan.
 
 ```text
-[Tempel hasil flutter test di sini]
+00:10 +13: All tests passed! 
 ```
