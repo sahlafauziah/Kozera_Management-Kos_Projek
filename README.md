@@ -1,64 +1,90 @@
-# KOZERA - Kos Management Application
+# KOZERA – Kos Management Application
 
-**Tema:** manajemen kos (jadwal piket, tugas piket, dan informasi kos).
+## 1. Nama Aplikasi dan Tema
 
-> Alasan memilih tema: tulis 2-3 kalimat alasanmu di sini (misalnya karena
-> kamu/teman tinggal di kos dan butuh cara rapi untuk mengatur piket dan
-> pengumuman).
+**Nama aplikasi:** KOZERA – Kos Management Application  
+**Tema:** Manajemen kos, khususnya pengelolaan jadwal piket, tugas piket, dan informasi kos.
 
-## Pemetaan Model
+**Alasan memilih tema:**
+
+Tema manajemen kos dipilih karena kegiatan di lingkungan kos membutuhkan pengaturan yang jelas, terutama dalam pembagian jadwal piket dan penyampaian informasi kepada penghuni. Jika jadwal dan pengumuman hanya disampaikan secara lisan atau melalui percakapan, informasi dapat terlewat dan tugas kebersihan bisa terlupakan. Oleh karena itu, KOZERA dibuat untuk membantu mengatur jadwal, tugas, dan informasi kos dalam satu aplikasi.
+
+## 2. Tabel Pemetaan Model
 
 | Jenis data | Model | Keterangan |
 |---|---|---|
-| Data utama | `JadwalPiket` | Jadwal piket penghuni per tanggal (kalender `table_calendar`, admin bisa tambah/ubah/hapus) |
-| Data aksi | `TugasPiket` | Tugas piket yang dicentang di sub-tab Checklist pada menu Jadwal (`copyWith()`) |
-| Data informasi | `InfoKos` | Pengumuman/informasi kos (fitur buatan sendiri) |
+| Data utama | `JadwalPiket` | Menyimpan jadwal piket penghuni berdasarkan tanggal. Data ditampilkan dalam kalender menggunakan `table_calendar`. Admin dapat menambah, mengubah, dan menghapus jadwal. |
+| Data aksi | `TugasPiket` | Menyimpan daftar tugas kebersihan beserta status pengerjaannya. Pengguna dapat mencentang tugas yang sudah selesai. Perubahan data menggunakan `copyWith()`. |
+| Data informasi | `InfoKos` | Menyimpan pengumuman atau informasi kos, termasuk kategori dan respons penghuni. Model ini digunakan pada fitur Info Kos yang dibuat sendiri. |
 
-Model pendukung: `TransaksiKas`, `AppUser`.
+**Model pendukung:** `TransaksiKas` untuk data pemasukan dan pengeluaran kas, serta `AppUser` untuk data pengguna aplikasi.
 
-## Arsitektur
+## 3. Penjelasan Singkat Fitur Buatan Sendiri
 
-View -> ViewModel (`ChangeNotifier`) -> Repository -> Service (`Future.delayed`).
-Service dan semua Repository didaftarkan di `lib/config/dependencies.dart`
-dengan `MultiProvider`, lalu diambil dengan `context.read()`.
-`TugasPiketRepository`, `JadwalPiketRepository`, dan `InfoKosRepository` adalah
-`ChangeNotifier`, sehingga Beranda dan badge tab Jadwal ikut berubah saat data
-diubah.
+Fitur buatan sendiri pada aplikasi KOZERA adalah **Info Kos**, yaitu papan informasi digital yang digunakan untuk menyampaikan pengumuman kepada penghuni. Informasi dikelompokkan ke dalam kategori Pengumuman, Pembayaran, Peraturan, dan Fasilitas. Pengguna dapat memfilter informasi berdasarkan kategori, membuka halaman detail, serta memberikan respons interaktif seperti Ya/Tidak, Sudah/Belum, konfirmasi hadir, atau konfirmasi baca. Admin juga dapat membuat informasi baru melalui formulir yang tersedia dan aplikasi akan menampilkan notifikasi setelah informasi dibuat.
 
-## Navigasi
+## 4. Screenshot Setiap Tab
 
-Beranda, Jadwal (sub-tab Piket dan Checklist), Info Kos, Profil.
-Beranda berisi Info Kos (carousel otomatis), Jadwal Piket Hari Ini, dan
-Aktivitas Kos. Profil memuat dua metode pembayaran: E-Wallet dan Rekening Bank.
+Tambahkan screenshot dari aplikasi yang sedang berjalan pada setiap tab berikut.
 
-## Fitur Buatan Sendiri: Info Kos
+### 4.1 Tab Beranda
 
-Papan informasi kos dengan kategori (Pengumuman, Pembayaran, Peraturan,
-Fasilitas), filter kategori, halaman detail, respons interaktif
-(Ya/Tidak, Sudah/Belum, konfirmasi hadir/baca), dan form pembuatan informasi
-baru yang memicu notifikasi.
+_Tambahkan screenshot halaman Beranda di sini._
 
-## Cara Menjalankan
+![Screenshot Tab Beranda](screenshots/beranda.png)
+
+### 4.2 Tab Jadwal – Sub-tab Piket
+
+_Tambahkan screenshot halaman Jadwal pada sub-tab Piket di sini._
+
+![Screenshot Jadwal Piket](screenshots/jadwal_piket.png)
+
+### 4.3 Tab Jadwal – Sub-tab Checklist
+
+_Tambahkan screenshot halaman Jadwal pada sub-tab Checklist di sini._
+
+![Screenshot Checklist Piket](screenshots/checklist_piket.png)
+
+### 4.4 Tab Info Kos
+
+_Tambahkan screenshot halaman Info Kos di sini._
+
+![Screenshot Info Kos](screenshots/info_kos.png)
+
+### 4.5 Tab Profil
+
+_Tambahkan screenshot halaman Profil di sini._
+
+![Screenshot Profil](screenshots/profil.png)
+
+## 5. Screenshot Beranda Sebelum dan Sesudah Item Dicentang
+
+Bagian ini menunjukkan perubahan tampilan Beranda setelah salah satu tugas piket ditandai selesai pada sub-tab Checklist.
+
+### 5.1 Beranda Sebelum Item Dicentang
+
+_Tambahkan screenshot Beranda sebelum item checklist dicentang._
+
+![Beranda Sebelum Item Dicentang](screenshots/beranda_sebelum_dicentang.png)
+
+### 5.2 Beranda Sesudah Item Dicentang
+
+_Tambahkan screenshot Beranda setelah item checklist dicentang._
+
+![Beranda Sesudah Item Dicentang](screenshots/beranda_sesudah_dicentang.png)
+
+## 6. Hasil `flutter test`
+
+Pengujian dilakukan dengan menjalankan perintah berikut dari direktori utama proyek:
 
 ```bash
-flutter create .      # sekali saja, untuk membuat folder android/ios dll.
-flutter pub get
-flutter run
 flutter test
 ```
 
-## Screenshot
+**Hasil pengujian:**
 
-- Tab Beranda: _tambahkan_
-- Tab Jadwal (sub-tab Piket): _tambahkan_
-- Tab Jadwal (sub-tab Checklist): _tambahkan_
-- Tab Info Kos: _tambahkan_
-- Tab Profil: _tambahkan_
-- Beranda sebelum item dicentang: _tambahkan_
-- Beranda sesudah item dicentang: _tambahkan_
+Tempelkan keluaran asli dari terminal setelah menjalankan `flutter test` di bawah ini. Jangan mengisi hasil pengujian dengan perkiraan.
 
-## Hasil `flutter test`
-
-```
-tempel hasil flutter test di sini
+```text
+[Tempel hasil flutter test di sini]
 ```
